@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>zuyo_07</title>
+  <meta name="description" content="I just play Geometry Dash &amp; Geometry Dash. Twitch: zuyo_07.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b12; --panel: #13131d; --fg: #f1f1f6; --muted: #8d8da3;
+      --line: #262636; --accent: #9146ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
+      font-family: "Rajdhani", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.15rem; font-weight: 500; line-height: 1.45;
+      overflow-x: hidden;
+    }
+    /* faint grid */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; opacity: .5;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 75%, transparent);
+    }
+
+    .page { max-width: 760px; margin: 0 auto; padding: 72px 20px 24px; }
+
+    h1 {
+      font-family: "Bungee", Impact, sans-serif; font-weight: 400;
+      font-size: clamp(2.8rem, 12vw, 5.5rem); line-height: 1; margin: 0; letter-spacing: 1px;
+    }
+    .tag { font-size: 1.4rem; font-weight: 600; margin: 16px 0 28px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
+
+    .btn {
+      display: inline-block; padding: 14px 30px; background: var(--accent); color: #fff;
+      font-family: "Bungee", Impact, sans-serif; font-size: 1.05rem; text-decoration: none;
+      clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+      transition: background .15s ease;
+    }
+    .btn:hover { background: #a970ff; }
+
+    h2 {
+      font-family: "Bungee", Impact, sans-serif; font-weight: 400; font-size: 1.1rem;
+      color: var(--fg); margin: 56px 0 14px; letter-spacing: 1px;
+    }
+    h2::before { content: "// "; color: var(--accent); }
+
+    .player { position: relative; padding-top: 56.25%; background: #000; border: 2px solid var(--accent); }
+    .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .note { color: var(--muted); font-size: 1rem; margin: 10px 0 0; }
+    .note a { color: var(--fg); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .tile {
+      display: flex; flex-direction: column; padding: 16px 18px; text-decoration: none; color: var(--fg);
+      background: var(--panel); border: 2px solid var(--line);
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .tile b { font-family: "Bungee", Impact, sans-serif; font-weight: 400; font-size: 1.05rem; }
+    .tile span { color: var(--muted); }
+    .tile:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+    .spikes {
+      height: 40px; margin-top: 64px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpolygon points='0,40 20,4 40,40' fill='%230b0b12' stroke='%239146ff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x bottom left / 40px 40px;
+    }
+    footer { text-align: center; color: var(--muted); font-size: .95rem; padding: 16px 20px 28px; }
+
+    @media (prefers-reduced-motion: reduce) { .btn, .tile { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>zuyo_07</h1>
+    <p class="tag">I just play Geometry Dash &amp; Geometry Dash</p>
+    <a class="btn" href="https://www.twitch.tv/zuyo_07" target="_blank" rel="noopener">Watch on Twitch</a>
+
+    <h2>Stream</h2>
+    <div class="player" id="player"></div>
+    <p class="note">Not live? You’ll just see Twitch’s offline screen. <a href="https://www.twitch.tv/zuyo_07" target="_blank" rel="noopener">Follow</a> so you catch the next one.</p>
+
+    <h2>Find me</h2>
+    <div class="grid">
+      <a class="tile" href="https://discord.gg/UwCUfcq6j" target="_blank" rel="noopener"><b>Discord</b><span>Join the server</span></a>
+      <a class="tile" href="https://www.tiktok.com/@_zuyo_" target="_blank" rel="noopener"><b>TikTok</b><span>@_zuyo_</span></a>
+      <a class="tile" href="https://www.instagram.com/fortnitelover2116/" target="_blank" rel="noopener"><b>Instagram</b><span>fortnitelover2116</span></a>
+      <a class="tile" href="https://www.twitch.tv/zuyo_07" target="_blank" rel="noopener"><b>Twitch</b><span>zuyo_07</span></a>
+    </div>
+
+    <h2>Support (optional)</h2>
+    <div class="grid">
+      <a class="tile" href="https://cash.app/$joeyisbroke0" target="_blank" rel="noopener"><b>Cash App</b><span>$joeyisbroke0</span></a>
+      <a class="tile" href="https://venmo.com/u/Joeycallahan5" target="_blank" rel="noopener"><b>Venmo</b><span>@Joeycallahan5</span></a>
+    </div>
+
+    <div class="spikes" aria-hidden="true"></div>
+  </div>
+  <footer>zuyo_07 · not affiliated with Twitch</footer>
+
+  <script>
+    // Twitch needs the site's own hostname as "parent"
+    (function () {
+      var f = document.createElement("iframe");
+      f.src = "https://player.twitch.tv/?channel=zuyo_07&muted=true&parent=" + encodeURIComponent(location.hostname || "localhost");
+      f.allowFullscreen = true;
+      f.title = "zuyo_07 on Twitch";
+      document.getElementById("player").appendChild(f);
+    })();
+  </script>
+</body>
+</html>
