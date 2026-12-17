@@ -1,120 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
-  <title>zuyo_07</title>
-  <meta name="description" content="I just play random games, trying to make it. Twitch: zuyo_07.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0b0b12; --panel: #13131d; --fg: #f1f1f6; --muted: #8d8da3;
-      --line: #262636; --accent: #9146ff;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
-      font-family: "Rajdhani", system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 1.15rem; font-weight: 500; line-height: 1.45;
-      overflow-x: hidden;
-    }
-    /* faint grid */
-    body::before {
-      content: ""; position: fixed; inset: 0; z-index: -1; opacity: .5;
-      background-image:
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 75%, transparent);
-    }
-
-    .page { max-width: 760px; margin: 0 auto; padding: 72px 20px 24px; }
-
-    h1 {
-      font-family: "Bungee", Impact, sans-serif; font-weight: 400;
-      font-size: clamp(2.8rem, 12vw, 5.5rem); line-height: 1; margin: 0; letter-spacing: 1px;
-    }
-    .tag { font-size: 1.4rem; font-weight: 600; margin: 16px 0 28px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
-
-    .btn {
-      display: inline-block; padding: 14px 30px; background: var(--accent); color: #fff;
-      font-family: "Bungee", Impact, sans-serif; font-size: 1.05rem; text-decoration: none;
-      clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
-      transition: background .15s ease;
-    }
-    .btn:hover { background: #a970ff; }
-
-    h2 {
-      font-family: "Bungee", Impact, sans-serif; font-weight: 400; font-size: 1.1rem;
-      color: var(--fg); margin: 56px 0 14px; letter-spacing: 1px;
-    }
-    h2::before { content: "// "; color: var(--accent); }
-
-    .player { position: relative; padding-top: 56.25%; background: #000; border: 2px solid var(--accent); }
-    .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .note { color: var(--muted); font-size: 1rem; margin: 10px 0 0; }
-    .note a { color: var(--fg); }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .tile {
-      display: flex; flex-direction: column; padding: 16px 18px; text-decoration: none; color: var(--fg);
-      background: var(--panel); border: 2px solid var(--line);
-      transition: border-color .15s ease, transform .15s ease;
-    }
-    .tile b { font-family: "Bungee", Impact, sans-serif; font-weight: 400; font-size: 1.05rem; }
-    .tile span { color: var(--muted); }
-    .tile:hover { border-color: var(--accent); transform: translateY(-3px); }
-
-    .spikes {
-      height: 40px; margin-top: 64px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpolygon points='0,40 20,4 40,40' fill='%230b0b12' stroke='%239146ff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x bottom left / 40px 40px;
-    }
-    footer { text-align: center; color: var(--muted); font-size: .95rem; padding: 16px 20px 28px; }
-
-    @media (prefers-reduced-motion: reduce) { .btn, .tile { transition: none; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>zuyo_07 · Twitch</title>
+<meta name="description" content="I just play random games, trying to make it. Twitch: zuyo_07.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16181c;--bar:#0f1114;--panel:#1f2227;--head:#262a30;--line:#31363e;--fg:#e8ebf0;--soft:#9aa3b0;--blue:#9146ff;--blue2:#c3a1ff;--green:#2fbf71;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 Lexend,system-ui,sans-serif}
+a{color:var(--blue2);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.top{background:var(--bar);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .in{max-width:1000px;margin:0 auto;padding:0 18px;height:56px;display:flex;align-items:center;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--fg);margin-right:18px}
+.brand:hover{text-decoration:none}
+.logo{width:34px;height:34px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-size:16px;font-weight:700;color:#fff;transition:transform .2s}
+.brand:hover .logo{transform:rotate(-8deg) scale(1.08)}
+.top a.l{transition:color .15s,border-color .15s;color:var(--soft);padding:17px 12px;font-weight:600;border-bottom:2px solid transparent}
+.top a.l:hover,.top a.l.on{color:var(--fg);text-decoration:none;border-bottom-color:var(--blue)}
+.sp{flex:1}
+.btn{display:inline-block;cursor:pointer;font-family:inherit;background:var(--blue);color:#fff;font-weight:600;padding:8px 16px;border-radius:6px;border:0;font-size:15px;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{background:#a970ff;text-decoration:none;transform:translateY(-2px);box-shadow:0 4px 0 rgba(145,70,255,.35)}.btn:active{transform:translateY(0);box-shadow:none}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+.btn.ghost:hover{background:var(--head);box-shadow:none}
+.top .btn{margin-left:6px}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 18px calc(48px + env(safe-area-inset-bottom,0px))}
+h1{font-size:28px;font-weight:700;margin:0 0 4px}
+.lead{color:var(--soft);margin:0 0 24px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:20px;overflow:hidden;transition:border-color .2s}.panel:hover{border-color:#4b525d}
+.ph{background:var(--head);border-bottom:1px solid var(--line);padding:12px 18px;font-weight:600;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.pb{padding:18px}
+.badge{font-size:13px;font-weight:600;padding:2px 10px;border-radius:20px;background:rgba(255,255,255,.08);color:var(--soft)}
+.badge.live{background:rgba(47,191,113,.16);color:var(--green)}
+footer{color:var(--soft);font-size:14px;text-align:center;margin-top:30px}
+.row2{display:flex;gap:10px;flex-wrap:wrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{transition:transform .15s,border-color .15s;cursor:default;padding:4px 12px;border-radius:6px;background:var(--head);border:1px solid var(--line);font-size:15px}
+.tag:hover{transform:translateY(-3px) rotate(-1.5deg);border-color:var(--blue)}.tag.gd{background:rgba(145,70,255,.16);border-color:var(--blue);color:var(--blue2)}
+.info{display:none;padding:16px 18px 18px;border-top:1px solid var(--line)}.info.show{display:block}
+.ititle{font-size:18px;font-weight:600;line-height:1.35;margin:0 0 4px;word-break:break-word}
+.icat{color:var(--soft);margin:0 0 12px}.icat b{color:var(--blue2);font-weight:600}
+.player{position:relative;aspect-ratio:16/9;width:100%;background:#000}
+.host{position:absolute;inset:0;visibility:hidden}.player.show .host{visibility:visible}
+.offcard{position:absolute;inset:0;display:none;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:20px;background:var(--bar)}
+.player.off .offcard{display:flex}
+.offcard b{font-size:20px}.offcard span{color:var(--soft)}.offcard .btn{margin-top:8px}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.loader{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:var(--bar);color:var(--soft);font-size:14px;transition:opacity .25s}
+.loader.done{opacity:0;pointer-events:none}
+.ring{width:48px;height:48px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--blue);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+dialog{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:0;width:calc(100% - 32px);max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog[open]{animation:pop .15s ease-out}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.dh{background:var(--head);border-bottom:1px solid var(--line);padding:14px 20px;font-weight:600;font-size:18px}
+.db{padding:18px 20px;margin:0}.db p{margin:0 0 20px}
+.da{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;padding:14px 16px;color:var(--fg);background:var(--head);border:1px solid var(--line);border-radius:6px;transition:border-color .15s,transform .15s}
+.tile b{font-weight:600}.tile span{color:var(--soft)}
+.tile:hover{border-color:var(--blue);transform:translateY(-3px);text-decoration:none}
+@media (max-width:560px){.top .btn.tw{display:none}.top .in{padding:0 12px}.top .btn{padding:7px 12px}.brand{margin-right:4px}}
+@media (prefers-reduced-motion:reduce){.ring{animation-duration:3s}dialog[open]{animation:none}.btn,.tile,.tag{transition:none}}
+</style>
 </head>
 <body>
-  <div class="page">
-    <h1>zuyo_07</h1>
-    <p class="tag">I just play random games, trying to make it.</p>
-    <a class="btn" href="https://www.twitch.tv/zuyo_07" target="_blank" rel="noopener">Watch on Twitch</a>
+<header class="top"><div class="in">
+  <a class="brand" href="#"><span class="logo">Z</span>zuyo_07</a>
+  <a class="l on" href="#">Home</a><a class="l" href="#find">Find me</a>
+  <span class="sp"></span>
+  <a class="btn tw" href="https://www.twitch.tv/zuyo_07" target="_blank" rel="noopener">Follow on Twitch</a>
+  <a class="btn" href="#support">Support</a>
+</div></header>
 
-    <h2>Stream</h2>
-    <div class="player" id="player"></div>
-    <p class="note">Not live? You’ll just see Twitch’s offline screen. <a href="https://www.twitch.tv/zuyo_07" target="_blank" rel="noopener">Follow</a> so you catch the next one.</p>
+<dialog id="donateDlg" aria-labelledby="dt"><div class="dh" id="dt">Hold on, I'm not live!</div><div class="db"><p>Are you sure you would like to send support right now?</p><div class="da"><button type="button" class="btn ghost" id="dCancel" autofocus>Cancel</button><button type="button" class="btn" id="dYes">Yes</button></div></div></dialog>
 
-    <h2>Find me</h2>
-    <div class="grid">
-      <a class="tile" href="https://discord.gg/UwCUfcq6j" target="_blank" rel="noopener"><b>Discord</b><span>Join the server</span></a>
-      <a class="tile" href="https://www.tiktok.com/@_zuyo_" target="_blank" rel="noopener"><b>TikTok</b><span>@_zuyo_</span></a>
-      <a class="tile" href="https://www.instagram.com/fortnitelover2116/" target="_blank" rel="noopener"><b>Instagram</b><span>fortnitelover2116</span></a>
-      <a class="tile" href="https://www.twitch.tv/zuyo_07" target="_blank" rel="noopener"><b>Twitch</b><span>zuyo_07</span></a>
-    </div>
+<div class="wrap">
+<h1>Hi, I’m zuyo_07!</h1>
+<p class="lead">I just play random games, trying to make it.</p>
 
-    <h2>Support (optional)</h2>
-    <div class="grid">
-      <a class="tile" href="https://cash.app/$joeyisbroke0" target="_blank" rel="noopener"><b>Cash App</b><span>$joeyisbroke0</span></a>
-      <a class="tile" href="https://venmo.com/u/Joeycallahan5" target="_blank" rel="noopener"><b>Venmo</b><span>@Joeycallahan5</span></a>
-    </div>
-
-    <div class="spikes" aria-hidden="true"></div>
+<div class="panel">
+  <div class="ph"><span id="status">Offline</span><span class="badge" id="badge">Offline</span></div>
+  <div class="pb" style="padding-bottom:0"><p class="lead" id="substatus" style="margin-bottom:14px">Not streaming right now. Follow so you don’t miss the next one.</p></div>
+  <div class="player" id="player"><div class="host" id="live"></div>
+    <div class="offcard" id="offcard"><b>zuyo_07 is offline.</b><span>Follow on Twitch so you don’t miss the next stream.</span><a class="btn" href="https://www.twitch.tv/zuyo_07" target="_blank" rel="noopener">Follow on Twitch</a></div>
+    <div class="loader" id="loader" role="status"><div class="ring"></div><span>Loading stream…</span></div></div>
+  <div class="info" id="info">
+    <p class="ititle" id="iTitle"></p>
+    <p class="icat" id="iCatRow">Category: <b id="iCat"></b></p>
+    <div class="tags" id="iTags"></div>
   </div>
-  <footer>zuyo_07 · not affiliated with Twitch</footer>
+</div>
 
-  <script>
-    // Twitch needs the site's own hostname as "parent"
-    (function () {
-      var f = document.createElement("iframe");
-      f.src = "https://player.twitch.tv/?channel=zuyo_07&muted=true&parent=" + encodeURIComponent(location.hostname || "localhost");
-      f.allowFullscreen = true;
-      f.title = "zuyo_07 on Twitch";
-      document.getElementById("player").appendChild(f);
-    })();
-  </script>
+<div class="panel">
+  <div class="ph">What I play</div>
+  <div class="pb tags"><span class="tag gd">Random games</span><span class="tag">Fortnite</span><span class="tag">Viewer picks</span></div>
+</div>
+
+<div class="panel" id="find">
+  <div class="ph">Find me</div>
+  <div class="pb grid">
+    <a class="tile" href="https://discord.gg/UwCUfcq6j" target="_blank" rel="noopener"><b>Discord</b><span>Join the server</span></a>
+    <a class="tile" href="https://www.tiktok.com/@_zuyo_" target="_blank" rel="noopener"><b>TikTok</b><span>@_zuyo_</span></a>
+    <a class="tile" href="https://www.instagram.com/fortnitelover2116/" target="_blank" rel="noopener"><b>Instagram</b><span>fortnitelover2116</span></a>
+    <a class="tile" href="https://www.twitch.tv/zuyo_07" target="_blank" rel="noopener"><b>Twitch</b><span>zuyo_07</span></a>
+  </div>
+</div>
+
+<div class="panel" id="support">
+  <div class="ph">Support <span class="badge">optional</span></div>
+  <div class="pb grid">
+    <a class="tile js-donate" href="https://cash.app/$joeyisbroke0" target="_blank" rel="noopener"><b>Cash App</b><span>$joeyisbroke0</span></a>
+    <a class="tile js-donate" href="https://venmo.com/u/Joeycallahan5" target="_blank" rel="noopener"><b>Venmo</b><span>@Joeycallahan5</span></a>
+  </div>
+</div>
+
+<footer>zuyo_07 · not affiliated with Twitch</footer>
+</div>
+
+<script>
+var CHANNEL = "zuyo_07";
+var LIVE_FALLBACK = false;
+var parent = location.hostname || "localhost";
+var loader = document.getElementById("loader"), pl = document.getElementById("player"), decided = false, infoTimer = null;
+function hideLoader(){ loader.classList.add("done"); }
+function setStatus(live){
+  window.isLive = !!live;
+  document.getElementById("status").textContent = live ? "I’m Live!" : "Offline";
+  var b = document.getElementById("badge");
+  b.textContent = live ? "Live" : "Offline";
+  b.className = "badge" + (live ? " live" : "");
+  document.getElementById("substatus").textContent = live
+    ? "Come say hi in chat, the stream is on right now."
+    : "Not streaming right now. Follow so you don’t miss the next one.";
+  document.getElementById("info").classList.toggle("show", !!live);
+}
+function renderInfo(d){
+  var t = document.getElementById("iTitle"), g = document.getElementById("iTags");
+  t.textContent = d.title || ""; t.style.display = d.title ? "" : "none";
+  document.getElementById("iCat").textContent = d.game || "";
+  document.getElementById("iCatRow").style.display = d.game ? "" : "none";
+  g.textContent = "";
+  (d.tags || []).forEach(function(n){ var x = document.createElement("span"); x.className = "tag"; x.textContent = n; g.appendChild(x); });
+  g.style.display = (d.tags && d.tags.length) ? "" : "none";
+}
+// The Twitch player is only mounted when the channel is actually live.
+function mountPlayer(){
+  if (document.querySelector("#live iframe")) return;
+  var f = document.createElement("iframe");
+  f.src = "https://player.twitch.tv/?channel="+CHANNEL+"&parent="+encodeURIComponent(parent)+"&muted=true&autoplay=false";
+  f.allowFullscreen = true; f.setAttribute("title","Twitch player");
+  f.onload = hideLoader; setTimeout(hideLoader, 3000);
+  document.getElementById("live").appendChild(f);
+}
+function unmountPlayer(){ var f = document.querySelector("#live iframe"); if (f) f.remove(); }
+function showOffline(){
+  decided = true; setStatus(false); unmountPlayer();
+  pl.classList.remove("show"); pl.classList.add("off"); hideLoader();
+}
+function showLive(d){
+  decided = true; setStatus(true); mountPlayer();
+  pl.classList.remove("off"); pl.classList.add("show");
+  if (d) renderInfo(d);
+}
+function checkLive(){
+  clearTimeout(infoTimer);
+  var again = function(){ infoTimer = setTimeout(checkLive, 60000); };
+  fetch("https://gql.twitch.tv/gql", {method:"POST", headers:{"Client-Id":"kimne78kx3ncx6brgo4mv6wki5h1ko"},
+    body: JSON.stringify({query:'query{user(login:"'+CHANNEL+'"){stream{id title game{displayName} freeformTags{name}}}}'})})
+  .then(function(r){ return r.json(); })
+  .then(function(j){
+    if (!j || !j.data || !j.data.user) throw new Error("bad gql");
+    var st = j.data.user.stream;
+    if (!st){ showOffline(); return; }
+    showLive({title: st.title, game: st.game && st.game.displayName, tags: (st.freeformTags || []).map(function(x){ return x.name; })});
+  })
+  .catch(function(){
+    return fetch("https://decapi.me/twitch/uptime/"+CHANNEL).then(function(r){ return r.text(); }).then(function(t){
+      if (/offline/i.test(t)){ showOffline(); return; }
+      if (/error|not found|invalid/i.test(t)) throw new Error("bad decapi");
+      return Promise.all([
+        fetch("https://decapi.me/twitch/title/"+CHANNEL).then(function(r){ return r.text(); }),
+        fetch("https://decapi.me/twitch/game/"+CHANNEL).then(function(r){ return r.text(); })
+      ]).then(function(a){ showLive({title:a[0], game:a[1], tags:[]}); }, function(){ showLive(null); });
+    });
+  })
+  .then(again, function(){
+    if (!decided) embedFallback();
+    again();
+  });
+}
+function embedFallback(){
+  var s = document.createElement("script");
+  s.src = "https://embed.twitch.tv/embed/v1.js";
+  s.onload = function(){
+    try {
+      var emb = new Twitch.Embed("live", {channel:CHANNEL, parent:[parent], width:"100%", height:"100%", layout:"video", theme:"dark", muted:true, autoplay:false});
+      emb.addEventListener(Twitch.Embed.VIDEO_READY, function(){
+        var p = emb.getPlayer();
+        p.addEventListener(Twitch.Player.ONLINE, function(){ decided = true; setStatus(true); pl.classList.remove("off"); pl.classList.add("show"); hideLoader(); });
+        p.addEventListener(Twitch.Player.OFFLINE, function(){ decided = true; setStatus(false); pl.classList.remove("show"); pl.classList.add("off"); hideLoader(); });
+      });
+    } catch(e){ mountPlayer(); pl.classList.add("show"); }
+  };
+  s.onerror = function(){ mountPlayer(); pl.classList.add("show"); };
+  document.head.appendChild(s);
+}
+setStatus(LIVE_FALLBACK);
+setTimeout(function(){ if (!decided) hideLoader(); }, 6000);
+checkLive();
+</script>
+<script>
+// "I'm not live" confirm before opening a support link
+(function(){
+  var dlg = document.getElementById("donateDlg"), target = "";
+  var yes = document.getElementById("dYes"), no = document.getElementById("dCancel");
+  document.querySelectorAll(".js-donate").forEach(function(a){
+    a.addEventListener("click", function(e){
+      if (window.isLive) return;
+      e.preventDefault(); target = a.href;
+      if (dlg.showModal) dlg.showModal();
+      else if (confirm("Hold on, I'm not live! Are you sure you would like to send support right now?")) window.open(target, "_blank", "noopener");
+    });
+  });
+  yes.addEventListener("click", function(){ window.open(target, "_blank", "noopener"); dlg.close(); });
+  no.addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+})();
+</script>
 </body>
 </html>
